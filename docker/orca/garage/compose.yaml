@@ -1,0 +1,14 @@
+services:
+  garage:
+    image: "dxflrs/garage:v2.6.0"
+    container_name: garage
+    restart: always
+    networks:
+      - trusted_proxy
+    volumes:
+      - ${STORAGE}:/storage
+      - ./config.toml:/etc/garage.toml
+
+networks:
+  trusted_proxy:
+    external: true
