@@ -1,0 +1,72 @@
+
+{
+  "distSpecVersion": "1.1.1",
+
+  "storage": {
+    "rootDirectory": "/var/lib/zot",
+    "dedupe": true
+  },
+
+  "http": {
+    "address": "0.0.0.0",
+    "port": "5000",
+    "compat": ["docker2s2"]
+  },
+
+  "log": {
+    "level": "info"
+  },
+
+  "extensions": {
+    "sync": {
+      "enable": true,
+      "registries": [
+        {
+          "urls": ["https://registry-1.docker.io"],
+          "onDemand": true,
+          "tlsVerify": true,
+          "content": [
+            {
+              "prefix": "/**",
+              "destination": "/dockerhub",
+              "stripPrefix": true
+            }
+          ]
+        },
+        {
+          "urls": ["https://ghcr.io"],
+          "onDemand": true,
+          "tlsVerify": true,
+          "content": [
+            {
+              "prefix": "/**",
+              "destination": "/ghcr",
+              "stripPrefix": true
+            }
+          ]
+        },
+        {
+          "urls": ["https://quay.io"],
+          "onDemand": true,
+          "tlsVerify": true,
+          "content": [
+            {
+              "prefix": "/**",
+              "destination": "/quay",
+              "stripPrefix": true
+            }
+          ]
+        }
+      ]
+    },
+
+    "ui": {
+      "enable": true
+    },
+
+    "search": {
+      "enable": true
+    }
+  }
+}
+

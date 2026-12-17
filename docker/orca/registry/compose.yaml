@@ -1,17 +1,18 @@
 services:
   registry:
-    image: registry:latest
+    image: ghcr.io/project-zot/zot-linux-amd64:latest
     container_name: "registry"
     restart: always
     networks:
       - trusted_proxy
     volumes:
-      - registry:/var/lib/registry
+      - data:/var/lib/zot
+      - ./setup.json:/etc/zot/config.json:ro
 
 networks:
   trusted_proxy:
     external: true
 
 volumes:
-  registry:
+  data:
 
