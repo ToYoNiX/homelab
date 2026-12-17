@@ -26,8 +26,6 @@
           "onDemand": true,
 	  "stream": true,
           "tlsVerify": true,
-	  "maxRetries": 9223372036854775807,
-  	  "retryDelay": "30s",
           "content": [
             {
               "prefix": "/**",
@@ -41,8 +39,6 @@
           "onDemand": true,
 	  "stream": true,
           "tlsVerify": true,
-	  "maxRetries": 9223372036854775807,
-  	  "retryDelay": "30s",
           "content": [
             {
               "prefix": "/**",
@@ -56,8 +52,6 @@
           "onDemand": true,
 	  "stream": true,
           "tlsVerify": true,
-	  "maxRetries": 9223372036854775807,
-  	  "retryDelay": "30s",
           "content": [
             {
               "prefix": "/**",
