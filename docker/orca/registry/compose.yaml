@@ -3,6 +3,8 @@ services:
     image: ghcr.io/project-zot/zot-linux-amd64:latest
     container_name: "registry"
     restart: always
+    environment:
+      GODEBUG: http2client=0
     networks:
       - trusted_proxy
     volumes:
