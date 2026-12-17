@@ -1,0 +1,17 @@
+services:
+  registry:
+    image: registry:latest
+    container_name: "registry"
+    restart: always
+    networks:
+      - trusted_proxy
+    volumes:
+      - registry:/var/lib/registry
+
+networks:
+  trusted_proxy:
+    external: true
+
+volumes:
+  registry:
+
