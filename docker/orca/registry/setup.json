@@ -24,6 +24,7 @@
         {
           "urls": ["https://registry-1.docker.io"],
           "onDemand": true,
+	  "stream": true,
           "tlsVerify": true,
           "content": [
             {
@@ -36,6 +37,7 @@
         {
           "urls": ["https://ghcr.io"],
           "onDemand": true,
+	  "stream": true,
           "tlsVerify": true,
           "content": [
             {
@@ -48,6 +50,7 @@
         {
           "urls": ["https://quay.io"],
           "onDemand": true,
+	  "stream": true,
           "tlsVerify": true,
           "content": [
             {
