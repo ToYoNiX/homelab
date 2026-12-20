@@ -42,6 +42,7 @@ search:
   safe_search: 0
   autocomplete: "google" # if Google results start failing (CAPTCHA, see /stats), switch to "duckduckgo"
   favicon_resolver: "" # off: no extra requests per result
+  default_lang: "en" # "auto" guesses from the query text and often picks the wrong language (e.g. Spanish)
   formats:
     - html
     - json # API access for LLM tools (MCP servers, Open WebUI, ...)
