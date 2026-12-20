@@ -18,9 +18,14 @@ services:
       - default
       - trusted_proxy
     restart: unless-stopped
+    environment:
+      SEARXNG_BASE_URL: https://search.toyonix.duckdns.org/
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?set SEARXNG_SECRET in .env (see .env.example)}
     volumes:
-      - conf:/etc/searxng
+      - ./settings.yml:/etc/searxng/settings.yml:ro
       - data:/var/cache/searxng:rw
+    depends_on:
+      - redis
     logging:
       driver: "json-file"
       options:
@@ -33,5 +38,4 @@ networks:
 
 volumes:
   data:
-  conf:
   valkey-data:

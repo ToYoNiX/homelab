@@ -1,0 +1,86 @@
+# SearXNG settings — mounted read-only at /etc/searxng/settings.yml
+# Docs: https://docs.searxng.org/admin/settings/index.html
+#
+# Only what differs from SearXNG's built-in defaults is listed here.
+# Secret key and public URL come from the environment (see compose.yaml / .env):
+#   SEARXNG_SECRET, SEARXNG_BASE_URL
+
+use_default_settings:
+  engines:
+    # Start from an empty engine list and keep only mainstream, reliable engines.
+    # Fewer engines = faster pages: a search waits for the slowest engine (up to the timeout).
+    keep_only:
+      # general
+      - google
+      - bing
+      - brave
+      - duckduckgo
+      - wikipedia
+      # it
+      - github
+      - stackoverflow
+      # images
+      - google images
+      - bing images
+      - brave.images
+      - duckduckgo images
+      # videos
+      - youtube
+      - google videos
+      - brave.videos
+      # news
+      - google news
+      - bing news
+      - brave.news
+      - duckduckgo news
+
+general:
+  instance_name: "ToYoNiX Search"
+  enable_metrics: true # /stats shows per-engine response times and errors
+
+search:
+  safe_search: 0
+  autocomplete: "google" # if Google results start failing (CAPTCHA, see /stats), switch to "duckduckgo"
+  favicon_resolver: "" # off: no extra requests per result
+  formats:
+    - html
+    - json # API access for LLM tools (MCP servers, Open WebUI, ...)
+
+server:
+  limiter: false # needs valkey + bot-detection tuning; can block API clients
+  public_instance: false
+  image_proxy: false # proxying thumbnails through the server is slow and memory-hungry
+  method: "GET"
+
+valkey:
+  url: valkey://redis:6379/0 # the valkey container in compose.yaml (service "redis")
+
+ui:
+  default_theme: simple
+  query_in_title: false
+
+outgoing:
+  # A search returns when all engines answered or the timeout hit, so this caps page time.
+  request_timeout: 2.0 # seconds per engine (default 3.0)
+  max_request_timeout: 4.0 # hard cap, also for per-engine overrides
+  pool_connections: 100
+  enable_http2: true
+
+# Only show tabs that have engines.
+categories_as_tabs:
+  general:
+  images:
+  videos:
+  news:
+  it:
+
+engines:
+  # Google, Bing and Brave web search are disabled in SearXNG's defaults; enable them.
+  - name: google
+    disabled: false
+  - name: bing
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: google images
+    disabled: false
