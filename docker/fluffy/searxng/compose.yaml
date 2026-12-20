@@ -21,7 +21,6 @@ services:
     environment:
       SEARXNG_BASE_URL: https://search.toyonix.duckdns.org/
       SEARXNG_SECRET: ${SEARXNG_SECRET:?set SEARXNG_SECRET in .env (see .env.example)}
-      SEARXNG_CONTACT_URL: ${SEARXNG_CONTACT_URL:?set SEARXNG_CONTACT_URL in .env (see .env.example)}
     volumes:
       - ./settings.yml:/etc/searxng/settings.yml:ro
       - data:/var/cache/searxng:rw

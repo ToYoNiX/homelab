@@ -4,139 +4,70 @@
 # Only what differs from SearXNG's built-in defaults is listed here.
 # Secret key and public URL come from the environment (see compose.yaml / .env):
 #   SEARXNG_SECRET, SEARXNG_BASE_URL
-#
-# TRIAL ENGINE SET: general/images/videos include candidates still being measured
-# with ~/Test/searxng-bench/bench.py (success rate, speed, relevance, link validity).
-# Losers get removed.
 
 use_default_settings:
   engines:
-    # Start from an empty engine list; only these engines are loaded.
-    keep_only:
-      # --- general (web) ---
-      - brave # loaded but disabled (see engines: below); brave.images/videos/news share its network
-      - duckduckgo # tested OK 2026-12-20
-      # candidates, not tested yet:
-      - mojeek
-      - startpage
-      - qwant
+    keep_only: # only these engines are loaded
+      # web
+      - duckduckgo
       - yahoo
-      - wikipedia
-      # --- images ---
-      - google images # tested OK 2026-12-20
-      - bing images # tested OK 2026-12-20
-      - brave.images # tested OK 2026-12-20 (slowest, ~2s)
-      # candidates, not tested yet:
-      - wikicommons.images
-      - startpage images
-      - qwant images
+      - mojeek
+      # images
+      - google images
       - mojeek images
-      # --- videos ---
-      - youtube # tested OK 2026-12-20
-      - brave.videos # tested OK 2026-12-20
-      # candidates, not tested yet:
-      - duckduckgo videos
+      # videos
+      - brave # not use for web but it is needed for brave videos
+      - brave.videos
       - bing videos
-      - vimeo
-      - dailymotion
-      # --- news (tested OK on 2026-12-20) ---
-      - google news
-      - duckduckgo news
-      - bing news
-      - brave.news
-      # --- it ---
+      # it
       - github
       - stackoverflow
       - askubuntu
       - superuser
-      - arch linux wiki
       - docker hub
-      - pypi
       - mdn
       - mankier # man pages
-      # --- science ---
-      - arxiv
-      - semantic scholar
-      # --- map ---
-      - openstreetmap
-      # --- quick answers ---
-      - currency # only runs for queries like "100 usd to egp"
 
 general:
   instance_name: "ToYoNiX Search"
-  # contact_url comes from $SEARXNG_CONTACT_URL (.env). Required since 2026.12 by the
-  # wikipedia and openstreetmap engines (Wikimedia/OSM ask operators to be reachable).
   enable_metrics: true # /stats shows per-engine response times and errors
 
 search:
-  safe_search: 0
-  autocomplete: "google" # if Google results start failing (CAPTCHA, see /stats), switch to "duckduckgo"
-  favicon_resolver: "" # off: no extra requests per result
-  default_lang: "en" # "auto" guesses from the query text and often picks the wrong language (e.g. Spanish)
+  autocomplete: "google"
+  favicon_resolver: ""
+  default_lang: "en" # "auto" guesses from the query text and often picks the wrong language
   formats:
     - html
-    - json # API access for LLM tools (MCP servers, Open WebUI, ...)
+    - json # API for LLM tools
 
 server:
-  limiter: false # needs valkey + bot-detection tuning; can block API clients
-  public_instance: false
-  image_proxy: false # proxying thumbnails through the server is slow and memory-hungry
-  method: "GET"
+  limiter: false
+  image_proxy: false
 
 valkey:
-  url: valkey://redis:6379/0 # the valkey container in compose.yaml (service "redis")
-
-ui:
-  default_theme: simple
-  query_in_title: false
+  url: valkey://redis:6379/0
 
 outgoing:
-  # A search returns when all engines answered or the timeout hit, so this caps page time.
-  request_timeout: 2.0 # seconds per engine (default 3.0)
-  max_request_timeout: 4.0 # hard cap, also for per-engine overrides
-  pool_connections: 100
-  enable_http2: true
+  request_timeout: 2.0
+  max_request_timeout: 4.0
 
-# Only show tabs that have engines.
 categories_as_tabs:
   general:
   images:
   videos:
-  news:
   it:
-  science:
-  map:
 
 engines:
-  # Left out on purpose (tested 2026-12-20 on SearXNG 2026.12.19):
-  #   bing (web)          -> results unrelated to the query (searxng#4964, #6937)
-  #   brave (web)         -> every link is an opaque redirect "http:///go/v1/..." (searxng#6987)
-  #   google (web)        -> links are opaque redirects "http:///url?opi=...&q=<token>"
-  #   google videos       -> same broken Google links
-  #   duckduckgo images   -> "parsing error" on every query
-  # Their other engines (images/videos/news) work and are kept.
-
-  # Must stay loaded: brave.images/videos/news use "network: brave" and SearXNG crashes
-  # (KeyError: 'brave') if that engine is missing. Disabled because its links are broken.
+  # brave.videos uses the "brave" engine's network, so "brave" must be loaded or SearXNG
+  # crashes on startup. Its own web results are disabled (the links are broken).
   - name: brave
     disabled: true
-
-  # Disabled in SearXNG's defaults -> enable
-  - name: google images
-    disabled: false
-  - name: qwant
-    disabled: false
-  - name: qwant images
-    disabled: false
+  # off by default in SearXNG
   - name: yahoo
     disabled: false
-
-  # Marked "inactive" in SearXNG's defaults (keep_only alone doesn't load them)
+  - name: google images
+    disabled: false
   - name: mojeek
     inactive: false
   - name: mojeek images
-    inactive: false
-  - name: startpage
-    inactive: false
-  - name: startpage images
     inactive: false
