@@ -4,35 +4,61 @@
 # Only what differs from SearXNG's built-in defaults is listed here.
 # Secret key and public URL come from the environment (see compose.yaml / .env):
 #   SEARXNG_SECRET, SEARXNG_BASE_URL
+#
+# TRIAL ENGINE SET: general/images/videos include candidates that are being measured
+# (per-engine success rate, speed, relevance, link validity). Losers get removed.
 
 use_default_settings:
   engines:
-    # Start from an empty engine list and keep only mainstream, reliable engines.
-    # Fewer engines = faster pages: a search waits for the slowest engine (up to the timeout).
+    # Start from an empty engine list; only these engines are loaded.
     keep_only:
-      # general
-      - google
-      - bing
-      - brave
+      # --- general (web) — candidates ---
       - duckduckgo
+      - google
+      - mojeek
+      - startpage
+      - qwant
+      - yahoo
       - wikipedia
-      # it
-      - github
-      - stackoverflow
-      # images
+      # --- images — candidates ---
       - google images
+      - duckduckgo images
       - bing images
       - brave.images
-      - duckduckgo images
-      # videos
+      - wikicommons.images
+      - startpage images
+      - qwant images
+      - mojeek images
+      # --- videos — candidates ---
       - youtube
       - google videos
+      - duckduckgo videos
+      - bing videos
       - brave.videos
-      # news
+      - vimeo
+      - dailymotion
+      # --- news (tested OK on 2026-12-20) ---
       - google news
+      - duckduckgo news
       - bing news
       - brave.news
-      - duckduckgo news
+      # --- it ---
+      - github
+      - stackoverflow
+      - askubuntu
+      - superuser
+      - arch linux wiki
+      - docker hub
+      - pypi
+      - mdn
+      - mankier # man pages
+      # --- science ---
+      - arxiv
+      - semantic scholar
+      # --- map ---
+      - openstreetmap
+      # --- quick answers ---
+      - currency # only runs for queries like "100 usd to egp"
 
 general:
   instance_name: "ToYoNiX Search"
@@ -74,14 +100,33 @@ categories_as_tabs:
   videos:
   news:
   it:
+  science:
+  map:
 
 engines:
-  # Google, Bing and Brave web search are disabled in SearXNG's defaults; enable them.
+  # Left out on purpose (tested 2026-12-20):
+  #   bing (web)  -> results unrelated to the query (searxng#4964, #6937)
+  #   brave (web) -> every link is a host-less redirect "http:///go/v1/..." (searxng#6987)
+  # Their images/videos/news engines work and are kept.
+
+  # Disabled in SearXNG's defaults -> enable for the trial
   - name: google
-    disabled: false
-  - name: bing
-    disabled: false
-  - name: brave
     disabled: false
   - name: google images
     disabled: false
+  - name: qwant
+    disabled: false
+  - name: qwant images
+    disabled: false
+  - name: yahoo
+    disabled: false
+
+  # Marked "inactive" in SearXNG's defaults (keep_only alone doesn't load them)
+  - name: mojeek
+    inactive: false
+  - name: mojeek images
+    inactive: false
+  - name: startpage
+    inactive: false
+  - name: startpage images
+    inactive: false
