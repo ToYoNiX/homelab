@@ -28,10 +28,13 @@
           "onDemand": true,
 	  "stream": true,
           "tlsVerify": true,
+	  "exclude": [
+            "ghcr.io/**",
+            "quay.io/**"
+          ],
           "content": [
             {
               "prefix": "/**",
-              "destination": "/dockerhub",
               "stripPrefix": true
             }
           ]
@@ -44,7 +47,7 @@
           "content": [
             {
               "prefix": "/**",
-              "destination": "/ghcr",
+              "destination": "/ghcr.io",
               "stripPrefix": true
             }
           ]
@@ -57,7 +60,7 @@
           "content": [
             {
               "prefix": "/**",
-              "destination": "/quay",
+              "destination": "/quay.io",
               "stripPrefix": true
             }
           ]
