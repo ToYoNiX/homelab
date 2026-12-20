@@ -5,36 +5,38 @@
 # Secret key and public URL come from the environment (see compose.yaml / .env):
 #   SEARXNG_SECRET, SEARXNG_BASE_URL
 #
-# TRIAL ENGINE SET: general/images/videos include candidates that are being measured
-# (per-engine success rate, speed, relevance, link validity). Losers get removed.
+# TRIAL ENGINE SET: general/images/videos include candidates still being measured
+# with ~/Test/searxng-bench/bench.py (success rate, speed, relevance, link validity).
+# Losers get removed.
 
 use_default_settings:
   engines:
     # Start from an empty engine list; only these engines are loaded.
     keep_only:
-      # --- general (web) — candidates ---
-      - duckduckgo
-      - google
+      # --- general (web) ---
+      - brave # loaded but disabled (see engines: below); brave.images/videos/news share its network
+      - duckduckgo # tested OK 2026-12-20
+      # candidates, not tested yet:
       - mojeek
       - startpage
       - qwant
       - yahoo
       - wikipedia
-      # --- images — candidates ---
-      - google images
-      - duckduckgo images
-      - bing images
-      - brave.images
+      # --- images ---
+      - google images # tested OK 2026-12-20
+      - bing images # tested OK 2026-12-20
+      - brave.images # tested OK 2026-12-20 (slowest, ~2s)
+      # candidates, not tested yet:
       - wikicommons.images
       - startpage images
       - qwant images
       - mojeek images
-      # --- videos — candidates ---
-      - youtube
-      - google videos
+      # --- videos ---
+      - youtube # tested OK 2026-12-20
+      - brave.videos # tested OK 2026-12-20
+      # candidates, not tested yet:
       - duckduckgo videos
       - bing videos
-      - brave.videos
       - vimeo
       - dailymotion
       # --- news (tested OK on 2026-12-20) ---
@@ -62,6 +64,8 @@ use_default_settings:
 
 general:
   instance_name: "ToYoNiX Search"
+  # contact_url comes from $SEARXNG_CONTACT_URL (.env). Required since 2026.12 by the
+  # wikipedia and openstreetmap engines (Wikimedia/OSM ask operators to be reachable).
   enable_metrics: true # /stats shows per-engine response times and errors
 
 search:
@@ -104,14 +108,20 @@ categories_as_tabs:
   map:
 
 engines:
-  # Left out on purpose (tested 2026-12-20):
-  #   bing (web)  -> results unrelated to the query (searxng#4964, #6937)
-  #   brave (web) -> every link is a host-less redirect "http:///go/v1/..." (searxng#6987)
-  # Their images/videos/news engines work and are kept.
+  # Left out on purpose (tested 2026-12-20 on SearXNG 2026.12.19):
+  #   bing (web)          -> results unrelated to the query (searxng#4964, #6937)
+  #   brave (web)         -> every link is an opaque redirect "http:///go/v1/..." (searxng#6987)
+  #   google (web)        -> links are opaque redirects "http:///url?opi=...&q=<token>"
+  #   google videos       -> same broken Google links
+  #   duckduckgo images   -> "parsing error" on every query
+  # Their other engines (images/videos/news) work and are kept.
 
-  # Disabled in SearXNG's defaults -> enable for the trial
-  - name: google
-    disabled: false
+  # Must stay loaded: brave.images/videos/news use "network: brave" and SearXNG crashes
+  # (KeyError: 'brave') if that engine is missing. Disabled because its links are broken.
+  - name: brave
+    disabled: true
+
+  # Disabled in SearXNG's defaults -> enable
   - name: google images
     disabled: false
   - name: qwant
